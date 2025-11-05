@@ -1,0 +1,37 @@
+@startuml
+left to right direction
+actor Estudiante
+actor Docente
+actor Administrador as Admin
+
+rectangle "Plataforma de Cursos en Línea" {
+  usecase UC1 as "Registrarse/Autenticarse"
+  usecase UC2 as "Gestionar cursos"
+  usecase UC3 as "Subir materiales"
+  usecase UC4 as "Inscribirse a curso"
+  usecase UC5 as "Rendir evaluación"
+  usecase UC6 as "Ver progreso y calificaciones"
+  usecase UC7 as "Emitir certificado"
+  usecase UC8 as "Mensajería/Foro"
+  usecase UC9 as "Administrar usuarios"
+  usecase UC10 as "Buscar/Filtrar cursos"
+}
+
+Estudiante --> UC1
+Estudiante --> UC4
+Estudiante --> UC5
+Estudiante --> UC6
+Estudiante --> UC8
+Estudiante --> UC10
+
+Docente --> UC1
+Docente --> UC2
+Docente --> UC3
+Docente --> UC5
+Docente --> UC7
+Docente --> UC8
+
+Admin --> UC1
+Admin --> UC2
+Admin --> UC9
+@enduml

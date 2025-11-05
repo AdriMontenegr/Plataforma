@@ -1,0 +1,11 @@
+@startuml
+actor Estudiante
+rectangle "UC Detallado: Inscribirse a curso" {
+  Estudiante --> (Buscar curso)
+  (Buscar curso) --> (Ver detalle del curso)
+  (Ver detalle del curso) --> (Solicitar inscripción)
+  (Solicitar inscripción) --> (Validar requisitos y duplicados)
+  (Validar requisitos y duplicados) --> (Confirmar inscripción)
+  (Confirmar inscripción) --> (Notificar al estudiante)
+}
+@enduml

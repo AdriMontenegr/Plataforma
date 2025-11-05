@@ -1,0 +1,119 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+class Usuario {
+  +id: int
+  +nombre: str
+  +email: str
+  +password_hash: str
+  +fechaRegistro: str
+  +login()
+  +logout()
+}
+
+class Estudiante {
++matricula: str }
+class Docente { +legajo: str }
+class Administrador { +nivelAcceso: int }
+
+Usuario <|-- Estudiante
+Usuario <|-- Docente
+Usuario <|-- Administrador
+
+class Curso {
+  +id: int
+  +titulo: str
+  +descripcion: str
+  +estado: str
+  +publicar()
+  +retirar()
+}
+
+class Modulo {
+  +id: int
+  +titulo: str
+  +orden: int
+}
+
+class Material {
+  +id: int
+  +tipo: str
+  +url: str
+}
+
+Curso "1" -- "0..*" Modulo
+Modulo "1" -- "0..*" Material
+Docente "1" -- "0..*" Curso : dicta
+
+class Inscripcion {
+  +id: int
+  +fecha: str
+  +estado: str
+}
+Estudiante "1" -- "0..*" Inscripcion
+Curso "1" -- "0..*" Inscripcion
+
+class Evaluacion {
+  +id: int
+  +titulo: str
+  +intentosMax: int
+  +politica: str
+  +publicar()
+}
+Curso "1" -- "0..*" Evaluacion
+
+class Pregunta {
+  +id: int
+  +enunciado: str
+  +tipo: str
+}
+class Opcion {
+  +id: int
+  +texto: str
+  +esCorrecta: bool
+}
+Evaluacion "1" -- "0..*" Pregunta
+Pregunta "1" -- "0..*" Opcion
+
+class Intento {
+  +id: int
+  +fecha: str
+  +puntaje: float
+  +finalizado: bool
+}
+Evaluacion "1" -- "0..*" Intento
+Estudiante "1" -- "0..*" Intento
+
+class Calificacion {
+  +id: int
+  +valor: float
+  +fecha: str
+}
+Curso "1" -- "0..*" Calificacion
+Estudiante "1" -- "0..*" Calificacion
+
+class Certificado {
+  +id: int
+  +codigo: str
+  +fechaEmision: str
+  +descargarPDF()
+}
+Estudiante "1" -- "0..*" Certificado
+Curso "1" -- "0..*" Certificado
+
+class Mensaje {
+  +id: int
+  +contenido: str
+  +fecha: str
+}
+Usuario "1" -- "0..*" Mensaje
+Curso "1" -- "0..*" Mensaje
+
+class Notificacion {
+  +id: int
+  +tipo: str
+  +leido: bool
+  +fecha: str
+}
+Usuario "1" -- "0..*" Notificacion
+@enduml

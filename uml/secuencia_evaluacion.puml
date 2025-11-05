@@ -1,0 +1,23 @@
+@startuml
+actor Estudiante
+participant "UI Web" as UI
+participant "View Evaluación" as V
+participant "Servicio Evaluación" as S
+database "DB" as DB
+
+Estudiante -> UI : Abrir evaluación
+UI -> V : GET /evaluacion/{id}
+V -> DB : SELECT preguntas/opciones
+DB --> V : datos evaluación
+V --> UI : Render preguntas
+
+Estudiante -> UI : Enviar respuestas
+UI -> V : POST /evaluacion/{id}/responder
+V -> S : calificar(respuestas)
+S -> DB : obtener claves y reglas
+DB --> S : claves
+S -> DB : INSERT Intento(puntaje)
+S -> DB : UPDATE Calificacion curso
+S --> V : puntaje/detalle
+V --> UI : Mostrar resultado y feedback
+@enduml

@@ -1,0 +1,16 @@
+@startuml
+start
+:Estudiante completa módulos y evaluaciones;
+:Calcular progreso y promedio;
+if (Cumple umbral/criterios?) then (Sí)
+  :Generar ID único;
+  :Crear registro Certificado;
+  :Renderizar plantilla PDF;
+  :Notificar al estudiante;
+  :Habilitar descarga;
+else (No)
+  :Listar requisitos pendientes;
+endif
+stop
+@enduml
+

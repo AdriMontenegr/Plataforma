@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Plataforma de Cursos – API</title>
+    <style>
+      body { font-family: system-ui, Arial, sans-serif; margin: 32px; line-height: 1.5; }
+      .card { border: 1px solid #e5e7eb; border-radius: 12px; padding: 20px; max-width: 900px; }
+      h1 { margin: 0 0 8px; }
+      code { background: #f3f4f6; padding: 2px 6px; border-radius: 6px; }
+      ul { margin: 8px 0 0 18px; }
+      a { text-decoration: none; color: #0d6efd; }
+      .ok { padding: 4px 8px; border-radius: 8px; background:#e9fbe9; color:#155d27; }
+      .err { padding: 4px 8px; border-radius: 8px; background:#fdecec; color:#7a1212; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Plataforma de Cursos – API</h1>
+      <p>Bienvenida. Usa los endpoints para interactuar con el sistema.</p>
+
+      <h3>Rutas útiles</h3>
+      <ul>
+        <li><a href="/health" target="_blank">/health</a> – estado del servicio</li>
+        <li><a href="/courses/" target="_blank">/courses/</a> – listar cursos (GET)</li>
+        <li><a href="/assessments/1" target="_blank">/assessments/&lt;id&gt;</a> – ver evaluación</li>
+      </ul>
+
+      <h3>Comandos rápidos</h3>
+      <pre><code>POST /courses/           Crea un curso
+POST /courses/&lt;id&gt;/publish   Publica un curso
+POST /courses/&lt;id&gt;/enroll    Inscribe estudiante
+POST /assessments/           Crea evaluación
+      </code></pre>
+
+      <h3>Estado</h3>
+      <div id="status">Comprobando <code>/health</code>…</div>
+    </div>
+
+    <script>
+      fetch('/health')
+        .then(r => r.json())
+        .then(j => { document.getElementById('status').innerHTML = '<span class="ok">OK</span> ' + JSON.stringify(j); })
+        .catch(() => { document.getElementById('status').innerHTML = '<span class="err">No disponible</span>'; });
+    </script>
+  </body>
+</html>

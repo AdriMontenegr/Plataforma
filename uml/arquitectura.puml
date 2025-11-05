@@ -1,0 +1,24 @@
+@startuml
+title Arquitectura general - Plataforma de Cursos (Monolito MVC en Django/Flask)
+
+package "Cliente (Navegador)" as WebClient {
+  [UI Web\nHTML/CSS/JS]
+}
+
+node "Servidor Aplicación (Python 3.x)" as App {
+  [Views/Controllers] as Controllers
+  [Servicios de Dominio\n(Cursos, Evaluaciones, Certificados)] as Services
+  [Modelos/ORM] as Models
+  [Auth/Sesiones] as Auth
+  [Notificaciones In-App] as Notify
+}
+
+database "DB Relacional\n(SQLite/PostgreSQL)" as DB
+
+WebClient --> Controllers : HTTP(S) GET/POST
+Controllers --> Services : llamadas internas (Python)
+Services --> Models : ORM
+Models --> DB : SQL (ORM)
+Controllers --> Auth : login/logout
+Services --> Notify : eventos y mensajes
+@enduml

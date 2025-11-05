@@ -1,0 +1,24 @@
+@startuml
+actor Estudiante
+participant "UI Web" as UI
+participant "View Cursos" as V
+participant "Servicio Inscripción" as S
+database "DB" as DB
+
+Estudiante -> UI : Buscar/abrir curso
+UI -> V : GET /curso/{id}
+V -> DB : SELECT curso, estado
+DB --> V : datos curso
+V --> UI : detalle curso
+
+Estudiante -> UI : Click "Inscribirse"
+UI -> V : POST /curso/{id}/inscribirse
+V -> S : inscribir(estudiante, curso)
+S -> DB : validar requisitos/duplicados
+DB --> S : OK
+S -> DB : INSERT Inscripcion
+DB --> S : OK
+S --> V : resultado
+V --> UI : Confirmación de inscripción
+@enduml
+

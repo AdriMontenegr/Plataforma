@@ -1,0 +1,23 @@
+# Python / venv
+venv/
+.env
+*.pyc
+__pycache__/
+*.pyo
+*.pyd
+*.sqlite3
+*.db
+.instance/
+
+# PyCharm
+.idea/
+*.iml
+
+# pytest / cache
+.pytest_cache/
+.cache/
+
+# Byte-compiled / packaging
+build/
+dist/
+*.egg-info/

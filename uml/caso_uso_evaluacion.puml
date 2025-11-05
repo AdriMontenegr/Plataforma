@@ -1,0 +1,16 @@
+@startuml
+actor Docente
+actor Estudiante
+rectangle "UC Detallado: Crear y rendir evaluación" {
+  Docente --> (Seleccionar curso)
+  (Seleccionar curso) --> (Definir evaluación)
+  (Definir evaluación) --> (Agregar preguntas/opciones)
+  (Agregar preguntas/opciones) --> (Publicar evaluación)
+
+  Estudiante --> (Abrir evaluación)
+  (Abrir evaluación) --> (Responder y enviar)
+  (Responder y enviar) --> (Calificar automáticamente)
+  (Calificar automáticamente) --> (Registrar puntaje/intento)
+  (Registrar puntaje/intento) --> (Actualizar calificación del curso)
+}
+@enduml
