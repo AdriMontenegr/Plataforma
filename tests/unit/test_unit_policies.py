@@ -1,4 +1,4 @@
-from assessments import _apply_policy
+from assessments_service import _apply_policy
 
 def test_policy_best_keeps_max():
     assert _apply_policy([60, 80], 70, "best") == 80
