@@ -6,6 +6,7 @@ from typing import Dict, Any, Tuple
 from flask import Blueprint, request, jsonify
 from sqlalchemy.exc import SQLAlchemyError
 
+from dbutils import commit_or_error
 from models import db, Course, Module, Material, Enrollment, User
 from schemas import CourseCreateSchema, CourseUpdateSchema, EnrollmentSchema, PaginationQuery
 
@@ -24,10 +25,7 @@ class ServiceResult:
 
 
 def parse_json(schema, source: Dict[str, Any]) -> Tuple[Dict[str, Any] | None, Dict[str, str] | None]:
-    """
-    Valida y deserializa datos de entrada usando un schema Marshmallow.
-    Retorna (data, errors)
-    """
+
     try:
         return schema.load(source), None
     except Exception as exc:
@@ -36,7 +34,6 @@ def parse_json(schema, source: Dict[str, Any]) -> Tuple[Dict[str, Any] | None, D
 
 
 def handle_db_commit() -> ServiceResult:
-    """Intenta commit y captura errores de base de datos."""
     try:
         db.session.commit()
         return ServiceResult(ok=True)
@@ -51,7 +48,6 @@ def ensure_teacher(user_id: int) -> bool:
 
 
 def course_to_dict(course: Course) -> Dict[str, Any]:
-    """Serializa entidad Course a dict (vista resumida)."""
     return {
         "id": course.id,
         "title": course.title,
@@ -74,9 +70,6 @@ def enrollment_to_dict(enr: Enrollment) -> Dict[str, Any]:
         "created_at": enr.created_at.isoformat(),
     }
 
-# =========
-# Endpoints
-# =========
 
 @bp_courses.get("/")
 def list_courses():
@@ -106,7 +99,6 @@ def list_courses():
 
 @bp_courses.post("/")
 def create_course():
-    """Crea curso (solo docentes)."""
     payload, errors = parse_json(CourseCreateSchema(), request.get_json(force=True, silent=True) or {})
     if errors:
         return jsonify({"errors": errors}), 400
@@ -121,6 +113,8 @@ def create_course():
         state="draft",
     )
     db.session.add(course)
+    db.session.flush()
+    return commit_or_error(course_to_dict(course))
     commit = handle_db_commit()
     if not commit.ok:
         return jsonify({"error": commit.error}), commit.status
